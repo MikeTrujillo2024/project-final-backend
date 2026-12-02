@@ -1,8 +1,8 @@
-
-const { API_URL_NEWS,
-        DAYS_RANGE_NEWS,
-        PAGE_SIZE_NEWS
- } = require('../utils/constants');
+const {
+  API_URL_NEWS,
+  DAYS_RANGE_NEWS,
+  PAGE_SIZE_NEWS,
+} = require('../utils/constants');
 
 module.exports.getNews = async (req, res, next) => {
   try {
@@ -27,7 +27,7 @@ module.exports.getNews = async (req, res, next) => {
     });
 
     const response = await fetch(
-      `${API_URL_NEWS}?${params.toString()}`
+      `${API_URL_NEWS}?${params.toString()}`,
     );
 
     const data = await response.json();

@@ -1,5 +1,6 @@
 const bcrypt = require('bcryptjs');
 const jwt = require('jsonwebtoken');
+const JWT_SECRET = require('../utils/jwtConfig');
 // importamos el model de user
 const User = require('../models/user');
 
@@ -48,7 +49,7 @@ module.exports.login = async (req, res, next) => {
     }
 
     const payload = { _id: user._id };
-    const token = jwt.sign(payload, process.env.JWT_SECRET, { expiresIn: '7d' });
+    const token = jwt.sign(payload, JWT_SECRET, { expiresIn: '7d' });
 
     return res.status(200).json({
       token,

@@ -35,8 +35,17 @@ app.use(expressWinston.logger({
   format: winston.format.json(),
   requestWhitelist: ['method', 'url', 'httpVersion', 'originalUrl'],
 }));
+
+const mongoUri = process.env.MONGODB_URI
+|| (process.env.NODE_ENV !== 'production'
+  ? 'mongodb://127.0.0.1:27017/newsExplorer'
+  : null);
+
+if (!mongoUri) {
+  throw new Error('MONGODB_URI debe estar configurada en producción');
+}
 // conectamos con el servidor de mongo
-mongoose.connect(process.env.MONGODB_URI)
+mongoose.connect(mongoUri)
   .then(() => {
     console.log('Conexión exitosa a MongoDB');
 
@@ -44,7 +53,7 @@ mongoose.connect(process.env.MONGODB_URI)
     app.use('/users', routerUser);
     // link a las cards
     app.use('/articles', routerArticle);
-    //link a las noticias
+    // link a las noticias
     app.use('/news', routerNews);
 
     app.use(expressWinston.errorLogger({

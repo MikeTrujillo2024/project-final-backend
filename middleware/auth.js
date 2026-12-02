@@ -1,4 +1,5 @@
 const jwt = require('jsonwebtoken');
+const JWT_SECRET = require('../utils/jwtConfig');
 
 const auth = (req, res, next) => {
   try {
@@ -17,7 +18,7 @@ const auth = (req, res, next) => {
     }
 
     const token = authorization.split(' ')[1];
-    const payload = jwt.verify(token, process.env.JWT_SECRET);
+    const payload = jwt.verify(token, JWT_SECRET);
 
     // guarda informacion del usuario
     req.user = { _id: payload._id };
